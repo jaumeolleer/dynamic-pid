@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamic P&amp;ID — cómo se hizo</title>
+<meta name="description" content="Método, recuentos reales y límites de la demo de Dynamic P&amp;ID.">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header>
+<h1>Cómo se hizo, qué se midió y qué no está demostrado</h1>
+<p class="meta"><b>Hoja:</b> <span data-sheet="title">Dynamic P&amp;ID — diagrama de ejemplo sintético</span> · <b>hoja</b> <span data-sheet="sheet">1/1</span> · <b>revisión</b> <span data-sheet="revision">A</span> · <b>fecha</b> <span data-sheet="date">2026-12-10</span> · sintético</p>
+<p class="meta"><b>Estado de la revisión:</b> primera pasada de un asistente de software, confirmada por el autor; <span data-count="manual_edits">0</span> ediciones; <span data-count="pending_items">1</span> aviso de ejemplo del motor, sin revisar a propósito.</p>
+<p class="safety">Ayuda a la navegación sobre un diagrama de ejemplo. En una planta real, verifica siempre contra el as-built. Nunca para aislamientos ni consignaciones.</p>
+<nav class="links"><a href="index.html">Volver a la demo</a></nav>
+</header>
+<article>
+<h2>Qué es esta demo</h2>
+<p>Un único PDF sintético dibujado por nosotros, convertido por nuestro motor fuera del navegador y revisado a mano. La página muestra la reproducción de esa conversión y el resultado como capa interactiva. No hay carga de archivos, ni servidor, ni cálculo de conversión en tu navegador: solo se calcula el camino del producto sobre el grafo ya revisado. Lo que ves es una representación SVG del PDF.</p>
+
+<p>El «recorrido del producto» que se ve tras «Convertir» ilumina, equipo a equipo, un camino del grafo revisado: lo calcula la propia página con la misma regla que la capa interactiva, siguiendo las flechas dibujadas en la hoja. No es una simulación de proceso ni muestra caudales: las rayas que avanzan solo indican el sentido dibujado.</p>
+
+<h2>Cómo se hizo</h2>
+<ol>
+<li>La hoja (A3, <span data-count="truth_nodes">52</span> elementos en el grafo de referencia) se dibujó con nuestro propio generador, con símbolos propios y texto real en el PDF. Muchos PDF exportados de verdad traen el texto convertido en trazos: eso no se ha probado aquí.</li>
+<li>El PDF se leyó fuera del navegador: primitivas vectoriales y texto. El motor de extracción (vectorial, sin reconocimiento de imagen ni modelos de aprendizaje) propuso símbolos, etiquetas, tuberías, uniones y avisos, y registró cada paso. La reproducción de la página es ese registro.</li>
+<li>Antes de la extracción se escribió a mano la verdad de la hoja y se guardó con fecha. La primera salida del motor se guardó tal cual, antes de revisar nada.</li>
+<li>La revisión se registra en un fichero de correcciones: <span data-count="manual_edits">0</span> ediciones y <span data-count="engine_flags">1</span> aviso del motor, que se dejó sin revisar.</li>
+<li>El sentido de flujo sale de las flechas dibujadas en la hoja: <span data-count="directions">45/45</span> tramos de proceso. Si no hay sentido conocido, el camino se detiene.</li>
+</ol>
+
+<h2>La duda incluida a propósito</h2>
+<p>El dibujo contiene un empalme en T sin punto de unión, junto a la salida de producto. Lo incluimos a propósito y lo dejamos sin revisar para que veas dónde se para el camino. El motor lo avisó por sí solo: no se ha inyectado ningún aviso. Hay <span data-count="pending_items">1</span> pendiente, que frena <span data-count="paths_stopped">4</span> de <span data-count="paths_total">45</span> caminos de producto.</p>
+
+<h2>Recuentos reales en esta hoja</h2>
+<table>
+<tr><th>Medida</th><th>Valor</th></tr>
+<tr><td>Símbolos encontrados</td><td><span data-count="symbols">40/40</span></td></tr>
+<tr><td>Tags leídos</td><td><span data-count="tags">34/34</span></td></tr>
+<tr><td>Conexiones</td><td><span data-count="connections">58/58</span></td></tr>
+<tr><td>Conexiones falsas</td><td><span data-count="false_connections">0</span></td></tr>
+<tr><td>Errores silenciosos</td><td><span data-count="silent_errors">0</span></td></tr>
+<tr><td>Caminos erróneos iluminados, grafo revisado</td><td><span data-count="wrong_paths">0/840</span></td></tr>
+<tr><td>Caminos erróneos tras una revisión simulada, no medida (cota optimista)</td><td><span data-count="wrong_after">0/900</span></td></tr>
+<tr><td>Carga de revisión (avisos por 100 conexiones)</td><td><span data-count="review_load">1.7</span></td></tr>
+<tr><td>Correcciones §3.7 (avisos cuya propuesta difiere de la verdad, por 100 conexiones)</td><td><span data-count="s37">0.0</span></td></tr>
+<tr><td>Avisos del motor / ediciones manuales / pendientes</td><td><span data-count="engine_flags">1</span> / <span data-count="manual_edits">0</span> / <span data-count="pending_items">1</span></td></tr>
+</table>
+<p>«Tras una revisión simulada» es una cota optimista: supone que cada aviso se resuelve con el valor de la verdad; no es una revisión medida.</p>
+
+<h2>Límites: demostración dentro de la familia</h2>
+<ul>
+<li>Es una demostración dentro de la familia: nuestra hoja, nuestro generador y nuestro motor. Otras hojas propias ya informaron el desarrollo del motor, así que volver a pasarlas es una comprobación de regresión, no una validación.</li>
+<li>El motor se amplió con tres plantillas de símbolo (filtro, válvula de alivio y agitador) antes de dibujar esta hoja. No se afinó contra su resultado.</li>
+<li>En una hoja independiente congelada el motor no superó los umbrales previstos. En una exportación real, solo una parte de las conexiones muestreadas se pudo decidir. Nada de eso se resuelve aquí.</li>
+<li>No está demostrado: que funcione con exportaciones reales, con planos escaneados, con otras hojas o con exactitud general; que la revisión humana corrija todo lo avisado; las continuaciones entre hojas; ni el sentido de flujo deducido de bombas o válvulas de retención.</li>
+<li>No hay cifras de ahorro de tiempo: no se han medido.</li>
+</ul>
+
+<h2>Seguridad y uso</h2>
+<p>Ayuda a la navegación sobre un diagrama de ejemplo. En una planta real, verifica siempre contra el as-built. Nunca para aislamientos ni consignaciones.</p>
+<p>Abrir y cerrar válvulas en la demo es explorar el grafo («¿qué tramo deja de verse si cierro esta válvula?»), no un procedimiento. Un camino se detiene, visible en naranja, en cualquier elemento sin revisar o sin sentido de flujo conocido.</p>
+<p>La hoja es inventada y no guarda relación con ninguna planta. La página no se conecta a ningún equipo, no guarda datos, no envía nada y no hace peticiones externas (solo carga sus propios archivos).</p>
+</article>
+</body></html>

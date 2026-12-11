@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamic P&amp;ID — demo</title>
+<meta name="description" content="Un PDF sintético de un P&amp;ID, convertido a grafo fuera del navegador: busca un tag, sigue el camino del producto y mira dónde se para.">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-mode="drawing">
+<header>
+<h1>Dynamic P&amp;ID — de PDF a diagrama interactivo (demo)</h1>
+<div class="hl">
+<p class="note">Un único PDF <b>sintético</b> dibujado por nosotros, convertido por nuestro motor <b>fuera del navegador</b> y <b>revisado a mano</b>.
+Lo que ves es la <b>reproducción de esa conversión</b>, sobre una representación SVG del PDF.</p>
+<p class="chips"><span class="chip"><span data-sheet="title">Dynamic P&amp;ID — diagrama de ejemplo sintético</span></span><span class="chip">hoja <span data-sheet="sheet">1/1</span></span><span class="chip">revisión <span data-sheet="revision">A</span></span><span class="chip"><span data-sheet="date">2026-12-10</span></span><span class="chip">sintético</span></p>
+<p class="meta review"><b>Doble mirada:</b> el software propone, el autor confirma. <span data-count="manual_edits">0</span> ediciones y <span data-count="pending_items">1</span> aviso abierto a propósito, para que veas dónde se detiene el camino.</p>
+<p class="meta limits">No se ha demostrado que funcione con exportaciones reales, planos escaneados ni con exactitud general.</p>
+<details class="more"><summary>Más sobre el estado de la revisión</summary>
+<p><b>Estado de la revisión:</b> primera pasada de un asistente de software (distinto del motor de conversión), confirmada por el autor mirando la propuesta dibujada sobre la hoja. Es una revisión parcial: queda un aviso del motor abierto, incluido a propósito como ejemplo. No es un programa que convierta tu archivo.</p>
+</details>
+</div>
+<div class="hr">
+<ul class="counts" aria-label="Recuentos">
+<li class="t-warn"><i class="led warn"></i>Avisos del motor: <b><span data-count="engine_flags">1</span></b> (el aviso de ejemplo)</li>
+<li class="t-ok"><i class="led ok"></i>Ediciones manuales: <b><span data-count="manual_edits">0</span></b></li>
+<li class="t-warn"><i class="led warn"></i>Pendientes sin revisar: <b><span data-count="pending_items">1</span></b> (el aviso de ejemplo; frena <b><span data-count="paths_stopped">4</span></b> de <span data-count="paths_total">45</span> caminos)</li>
+<li class="t-info"><i class="led info"></i>Correcciones §3.7: <b><span data-count="s37">0.0</span></b> por 100 conexiones</li>
+</ul>
+<p class="safety">Ayuda a la navegación sobre un diagrama de ejemplo. En una planta real, verifica siempre contra el as-built. Nunca para aislamientos ni consignaciones.</p>
+<nav class="links"><a href="como-se-hizo.html">Cómo se hizo, recuentos y límites</a></nav>
+</div>
+</header>
+<main>
+<section aria-label="Plano">
+<div class="bar">
+<button id="convertir" type="button" class="primary only-drawing">Convertir (ver la reproducción)</button>
+<button id="saltar" type="button" class="not-interactive">Saltar a la capa interactiva</button>
+<button id="volver" type="button" class="not-drawing">Volver al PDF</button>
+<span id="leyenda-replay" class="cap" aria-live="polite"></span>
+</div>
+<ol id="pasos" class="steps only-run" aria-label="Pasos de la conversión registrada"><li>Texto</li><li>Símbolos</li><li>Tuberías</li><li>Uniones</li><li>Grafo</li><li>Recorrido</li></ol>
+<div id="plano">
+<svg id="svg" viewBox="0 0 1191 842" role="img" aria-label="Plano de ejemplo con capa interactiva">
+<defs>
+<filter id="dk1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.9467 -0.1787 -0.018 0 0.115 -0.05325 0.8213 -0.018 0 0.115 -0.05325 -0.1787 0.982 0 0.115 0 0 0 1 0"/></filter>
+<filter id="dk2" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.8935 -0.3575 -0.036 0 0.23 -0.1065 0.6425 -0.036 0 0.23 -0.1065 -0.3575 0.964 0 0.23 0 0 0 1 0"/></filter>
+<filter id="dk3" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.8402 -0.5363 -0.054 0 0.345 -0.1598 0.4637 -0.054 0 0.345 -0.1598 -0.5363 0.946 0 0.345 0 0 0 1 0"/></filter>
+<filter id="dk4" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.787 -0.715 -0.072 0 0.46 -0.213 0.285 -0.072 0 0.46 -0.213 -0.715 0.928 0 0.46 0 0 0 1 0"/></filter>
+<filter id="dk5" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.7337 -0.8937 -0.09 0 0.575 -0.2662 0.1063 -0.09 0 0.575 -0.2662 -0.8937 0.91 0 0.575 0 0 0 1 0"/></filter>
+<filter id="dk6" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.6805 -1.073 -0.108 0 0.69 -0.3195 -0.0725 -0.108 0 0.69 -0.3195 -1.073 0.892 0 0.69 0 0 0 1 0"/></filter>
+<filter id="dk7" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.6272 -1.251 -0.126 0 0.805 -0.3727 -0.2512 -0.126 0 0.805 -0.3727 -1.251 0.874 0 0.805 0 0 0 1 0"/></filter>
+<filter id="dk8" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.574 -1.43 -0.144 0 0.92 -0.426 -0.43 -0.144 0 0.92 -0.426 -1.43 0.856 0 0.92 0 0 0 1 0"/></filter>
+</defs>
+<image id="drawing" href="assets/drawing.svg" x="0" y="0" width="1191" height="842"></image>
+<g id="replay"></g>
+<g id="showcase"></g>
+<g id="layer"></g>
+</svg>
+</div>
+</section>
+<aside aria-label="Panel">
+<form id="buscar" role="search" class="only-interactive"><label for="q">Buscar tag</label>
+<input id="q" list="tags" autocomplete="off" placeholder="p. ej. P-101A"><datalist id="tags"></datalist>
+<button type="submit">Ir</button></form>
+<div id="estado" aria-live="polite">Abre en el dibujo del PDF. Pulsa «Convertir» para ver la conversión registrada.</div>
+<section id="camino" aria-label="Camino" class="only-interactive"></section>
+<section id="ficha" aria-label="Ficha" class="only-interactive"></section>
+<details class="only-interactive"><summary>Todos los elementos (teclado)</summary><ul id="lista"></ul></details>
+<details class="only-interactive"><summary>Cómo se usa</summary><p class="help">Clic o Intro sobre una tubería: camino de producto aguas arriba y abajo, según las flechas dibujadas. El camino se detiene, visible en naranja, en lo que no está revisado o no tiene sentido conocido. Válvulas operables: abrir/cerrar desde su ficha para explorar el grafo (no es un procedimiento). Esc limpia.</p></details>
+<div class="legend only-interactive" aria-label="Leyenda">
+<span><i class="sw"></i>camino</span><span><i class="sw stop"></i>parada (por revisar)</span><span><i class="sw x"></i>válvula cerrada</span>
+</div>
+</aside>
+</main>
+<footer>
+<p>Ayuda a la navegación sobre un diagrama de ejemplo. En una planta real, verifica siempre contra el as-built. Nunca para aislamientos ni consignaciones.</p>
+<p>Datos sintéticos: hoja inventada, sin relación con ninguna planta. Esta página no se conecta a ningún equipo ni envía datos.</p>
+</footer>
+<div id="cine" aria-hidden="true">
+<div class="cn-tag"><b>Dynamic P&amp;ID</b> · demo · datos sintéticos</div>
+<div class="cn-cap" id="cn-cap"><b id="cn-main"></b><span id="cn-sub"></span></div>
+<div class="cn-end" id="cn-end">
+<p class="cn-end-title">Dynamic P&amp;ID · una demo sintética</p>
+<p class="cn-end-p">Reproducción de la conversión de un único PDF sintético, hecha fuera del navegador y revisada a mano. No probado con PDF reales ni escaneados.</p>
+<p class="cn-end-safe">Ayuda a la navegación sobre un diagrama de ejemplo. En una planta real, verifica siempre contra el as-built. Nunca para aislamientos ni consignaciones.</p>
+</div>
+<div class="cn-bar"><i id="cn-prog"></i></div>
+</div>
+<script src="data/sample.js"></script>
+<script src="js/trace.js"></script>
+<script src="js/replay.js"></script>
+<script src="js/showcase.js"></script>
+<script src="js/cine.js"></script>
+<script src="js/app.js"></script>
+</body></html>

@@ -4,9 +4,10 @@
 (function (root) {
   'use strict';
 
-  /* scene boundaries = the END of each scene, seconds (frame i of the clip shows t = i / fps); v3 = slower, 4.9 s for the line */
-  var T = { hook: 1.0, paper: 1.7, paperEnd: 2.3, conv: 4.0, path: 6.5, pass: 9.1, stop: 10.4, valve: 12.9, total: 14.5,
-    closeAt: 10.9, countEnd: 11.9, endFade: 0.3, passLead: 0.2, passDwell: 0.4 };
+  /* scene boundaries = the END of each scene, seconds (frame i of the clip shows t = i / fps); v3 = slower, 4.9 s for the line.
+     v3.2: no dark hook any more (dark -> white -> dark looked bad): the clip opens on the white PDF, hook = 0 (empty scene) */
+  var T = { hook: 0, paper: 1.5, paperEnd: 2.1, conv: 3.9, path: 6.4, pass: 9.0, stop: 10.3, valve: 12.8, total: 14.5,
+    closeAt: 10.8, countEnd: 11.8, endFade: 0.3, passLead: 0.2, passDwell: 0.4 };
   var REPLAY_MS = 5000;
   /* mirrors js/replay.js (stage windows in ms); the selftest compares the counts with the labels replay.js itself returns */
   var STARTS = [0, 1000, 2200, 3800, 4300], ENDS = [1000, 2200, 3800, 4300, 5000];
@@ -113,7 +114,7 @@
     paper: ['Un único PDF sintético', 'Dibujado por nosotros.'],
     conv: ['Reproducción de la conversión', null],
     path: ['Del dibujo al recorrido', 'Según las flechas de la hoja.'],
-    pass: ['Sigue la línea de punta a punta', null],
+    pass: ['Sigue la línea del tanque al reactor', null],
     stop: ['Aquí se detiene', 'Aviso de ejemplo, abierto a propósito.'],
     valve: [null, null],
     end: ['', '']
@@ -138,7 +139,7 @@
   function valveClosed(t) { return t >= T.closeAt; }
   /* 0..1 progress of the ping ring at the valve right after it closes (null outside) */
   function ping(t) { var p = (t - T.closeAt) / 0.5; return p >= 0 && p <= 1 ? p : null; }
-  function captionAlpha(t) { return stage(t) === 'hook' ? 1 : 0.3 + 0.7 * ease((t - sceneStart(stage(t))) / 0.15); }   /* frame 0 is the thumbnail of the clip: it carries its caption */
+  function captionAlpha(t) { return t < T.paper ? 1 : 0.3 + 0.7 * ease((t - sceneStart(stage(t))) / 0.15); }   /* frame 0 is the thumbnail of the clip: it carries its caption */
   function endAlpha(t) { return t < T.valve ? 0 : ease((t - T.valve) / T.endFade); }
   function progress(t) { return clamp(t / T.total, 0, 1); }
 

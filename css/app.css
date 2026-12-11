@@ -51,7 +51,9 @@ main>section,main>aside{min-width:0}
 /* plan: paper first, control screen after «Convertir» */
 #plano{background:#fff;border:1px solid var(--line2);border-radius:3px;overflow:auto;min-width:0;box-shadow:0 0 0 1px #000 inset}
 #svg{display:block;width:100%;height:auto}
-@media (max-width:700px){#svg{min-width:820px}}
+@media (max-width:700px){#plano[data-zoom] #svg{min-width:820px}}
+.phone-only{display:none}
+@media (max-width:700px){.phone-only{display:inline-block}}
 #plano.dk1{background:#e0e1e2}
 #plano.dk2{background:#c2c4c5}
 #plano.dk3{background:#a3a6a8}
@@ -112,7 +114,7 @@ body[data-mode="showcase"] #replay{opacity:.2}
 .e.process{stroke:transparent;stroke-width:2.5}
 .e.signal,.e.impulse{stroke:transparent;stroke-width:1.2}
 .hit{fill:none;stroke:transparent;stroke-width:12;cursor:pointer;pointer-events:stroke}
-@media (max-width:700px){.hit{stroke-width:22}}
+@media (max-width:700px){.hit{stroke-width:34} #plano[data-zoom] .hit{stroke-width:22}}
 .hit:hover+.e.process,.hit:focus+.e.process{stroke:rgba(46,230,255,.4)}
 .hit:focus{outline:none}
 .e.lit{stroke:var(--lit);stroke-width:3.2}

@@ -430,6 +430,13 @@
     if (plano.scrollIntoView) plano.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
   });
   $("saltar").addEventListener("click", toInteractive);
+  /* phones in portrait: the whole sheet fits the width; this button enlarges it (scroll sideways) and back */
+  $("zoom").addEventListener("click", function () {
+    var on = !plano.hasAttribute("data-zoom");
+    if (on) plano.setAttribute("data-zoom", "1"); else plano.removeAttribute("data-zoom");
+    this.setAttribute("aria-pressed", on ? "true" : "false");
+    this.textContent = on ? "Ver el dibujo completo" : "Ampliar el dibujo";
+  });
   $("volver").addEventListener("click", function () {
     stopRuns(); clearRuns();
     clearSelection(); resetValves(); caption(null); setMode("drawing"); paperTo(0);
